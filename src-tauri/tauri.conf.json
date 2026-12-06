@@ -4,12 +4,13 @@
   "version": "0.1.0",
   "identifier": "com.imply.superflow",
   "build": {
-    "beforeDevCommand": "bun run dev",
+    "beforeDevCommand": "dx serve --port 1420 --interactive false",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "bun run build",
-    "frontendDist": "../build"
+    "beforeBuildCommand": "dx bundle --release",
+    "frontendDist": "../dist/public"
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [
       {
         "title": "superflow",
