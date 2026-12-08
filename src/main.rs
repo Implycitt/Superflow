@@ -1,5 +1,7 @@
 mod app;
 
+pub mod components;
+
 use app::App;
 use dioxus::prelude::*;
 use dioxus_logger::tracing::Level;
