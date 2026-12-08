@@ -1,6 +1,7 @@
 mod app;
 
 pub mod components;
+pub mod helpers;
 
 use app::App;
 use dioxus::prelude::*;
