@@ -4,6 +4,8 @@ use wasm_bindgen::prelude::*;
 use crate::helpers::wasm::{invoke};
 use crate::helpers::timing::{sleep_ms};
 
+static COMPONENTS_CSS: Asset = asset!("/assets/styles/components.css");
+
 async fn fetch_time() -> String {
     let time = invoke("get_time", JsValue::NULL).await;
     time.as_string().unwrap_or_else(|| "Failed to parse".to_string())
@@ -22,6 +24,7 @@ pub fn Time() -> Element {
     });
 
     rsx! {
-      p { "{time}" }
+        document::Stylesheet { href: COMPONENTS_CSS }
+        p { class: "time", "{time}" }
     }
 }
