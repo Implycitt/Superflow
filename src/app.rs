@@ -2,7 +2,6 @@
 
 use dioxus::prelude::*;
 
-use crate::components::time;
 use crate::helpers::router::{Route};
 
 static CSS: Asset = asset!("/assets/styles/main.css");
@@ -11,9 +10,6 @@ static CSS: Asset = asset!("/assets/styles/main.css");
 pub fn App() -> Element {
     rsx! {
         document::Stylesheet { href: CSS }
-
         Router::<Route> {}
-
-        main { time::Time {} }
     }
 }

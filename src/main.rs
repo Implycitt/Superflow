@@ -2,6 +2,7 @@ mod app;
 
 pub mod components;
 pub mod helpers;
+pub mod routes;
 
 use app::App;
 use dioxus::prelude::*;
