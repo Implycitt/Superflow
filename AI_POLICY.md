@@ -26,7 +26,7 @@ Stating "the AI said this" or "the AI did this" is an invalid excuse for words s
 
 5. Any code comment must be concise, correct, and useful to the code in which it aims to provide context for. Remove all AI comments which are verbose, trivial, or irrelevant.
 
-Failure to comply with the AI Usage policy may result in your issue/PR being closed, and/or a ban from the survev project.
+Failure to comply with the AI Usage policy may result in your issue/PR being closed, and/or a ban.
 
 ## Contributions
 
