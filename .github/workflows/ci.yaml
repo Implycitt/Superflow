@@ -11,6 +11,41 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  check:  { uses: DioxusLabs/dioxus-ci/.github/workflows/check.yml@main }
-  clippy: { uses: DioxusLabs/dioxus-ci/.github/workflows/clippy.yml@main }
+  check: 
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev\
+            librsvg2-dev \
+            libxdo-dev \
+            libssl-dev \
+            pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: DioxusLabs/dioxus-ci/actions/setup-dioxus@main
+      - run: dx check
+  clippy: 
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libayatana-appindicator3-dev\
+            librsvg2-dev \
+            libxdo-dev \
+            libssl-dev \
+            pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+        with: 
+          components: clippy
+      - run: cargo clippy --all-targets -- -D warnings
   fmt:    { uses: DioxusLabs/dioxus-ci/.github/workflows/fmt.yml@main }
