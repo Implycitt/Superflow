@@ -27,8 +27,15 @@ jobs:
             libssl-dev \
             pkg-config
       - uses: dtolnay/rust-toolchain@stable
-      - uses: DioxusLabs/dioxus-ci/actions/setup-dioxus@main
+
+      - name: Install cargo-binstall
+        uses: cargo-bins/cargo-binstall@main
+
+      - name: Install dx
+        run: cargo binstall dioxus-cli@0.7.10 --no-confirm
+      
       - run: dx check
+
   clippy: 
     runs-on: ubuntu-latest
     steps:
