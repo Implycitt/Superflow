@@ -4,14 +4,14 @@ use crate::routes::home::Home;
 
 #[derive(Clone, Debug, PartialEq, Routable)]
 pub enum Route {
-  #[route("/")]
-  Home,
+    #[route("/")]
+    Home,
 
-  #[route("/test")]
-  Test,
+    #[route("/test")]
+    Test,
 }
 
 #[component]
 fn Test() -> Element {
-  rsx! { "Welcome to test page!" }
+    rsx! { "Welcome to test page!" }
 }

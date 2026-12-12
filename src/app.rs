@@ -2,7 +2,7 @@
 
 use dioxus::prelude::*;
 
-use crate::routes::router::{Route};
+use crate::routes::router::Route;
 
 static CSS: Asset = asset!("/assets/styles/main.css");
 

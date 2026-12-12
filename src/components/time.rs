@@ -1,14 +1,15 @@
 use dioxus::prelude::*;
 use wasm_bindgen::prelude::*;
 
-use crate::helpers::wasm::{invoke};
-use crate::helpers::timing::{sleep_ms};
+use crate::helpers::timing::sleep_ms;
+use crate::helpers::wasm::invoke;
 
 static COMPONENTS_CSS: Asset = asset!("/assets/styles/components.css");
 
 async fn fetch_time() -> String {
     let time = invoke("get_time", JsValue::NULL).await;
-    time.as_string().unwrap_or_else(|| "Failed to parse".to_string())
+    time.as_string()
+        .unwrap_or_else(|| "Failed to parse".to_string())
 }
 
 #[component]
