@@ -1,17 +1,27 @@
 use dioxus::prelude::*;
 
-use crate::routes::home::Home;
+use crate::routes::{home::Home, settings::Settings};
+
+static COMPONENTS_CSS: Asset = asset!("/assets/styles/components.css");
 
 #[derive(Clone, Debug, PartialEq, Routable)]
 pub enum Route {
+    #[layout(Toolbar)]
     #[route("/")]
-    Home,
+    Home {},
 
-    #[route("/test")]
-    Test,
+    #[route("/settings")]
+    Settings {},
 }
 
 #[component]
-fn Test() -> Element {
-    rsx! { "Welcome to test page!" }
+pub fn Toolbar() -> Element {
+    rsx! {
+        document::Stylesheet { href: COMPONENTS_CSS }
+        div { class: "toolbar",
+            Link { to: Route::Home {}, "Home" }
+            Link { to: Route::Settings {}, "Settings" }
+        }
+        Outlet::<Route> {}
+    }
 }

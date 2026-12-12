@@ -13,9 +13,9 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "superflow",
-        "width": 800,
-        "height": 600
+        "title": "Superflow",
+        "width": 1600,
+        "height": 1200
       }
     ],
     "security": {

@@ -26,6 +26,6 @@ pub fn Time() -> Element {
 
     rsx! {
         document::Stylesheet { href: COMPONENTS_CSS }
-        p { class: "time", "{time}" }
+        div { class: "time", "{time}" }
     }
 }

@@ -2,5 +2,18 @@
   border: 1px solid white;
   border-radius: 10px;
   text-align: center;
-  
+}
+
+.toolbar {
+  position: fixed;
+  bottom: 0;
+  margin: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 20px;
+  box-sizing: border-box;
+  align-items: center;
+  border: 1px solid white;
+  border-radius: 10px;
+  text-align: center;
 }

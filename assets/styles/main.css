@@ -31,6 +31,10 @@
   color: white;
 }
 
-p {
+html {
+  position: relative;
+}
+
+div {
   background: var(--color-overlay);
 }
