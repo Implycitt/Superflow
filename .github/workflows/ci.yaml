@@ -11,6 +11,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
-  check:  { uses: ealmloff/dioxus-ci/.github/workflows/check.yml@main }
-  clippy: { uses: ealmloff/dioxus-ci/.github/workflows/clippy.yml@main }
-  fmt:    { uses: ealmloff/dioxus-ci/.github/workflows/fmt.yml@main }
+  check:  { uses: DioxusLabs/dioxus-ci/.github/workflows/check.yml@main }
+  clippy: { uses: DioxusLabs/dioxus-ci/.github/workflows/clippy.yml@main }
+  fmt:    { uses: DioxusLabs/dioxus-ci/.github/workflows/fmt.yml@main }
