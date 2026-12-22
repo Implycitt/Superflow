@@ -5,6 +5,7 @@
 }
 
 .toolbar {
+  background-color: var(--color-surface);
   position: fixed;
   top: 0;
   bottom: 0;
@@ -34,24 +35,47 @@
 }
 
 .calendar {
+  background-color: var(--color-overlay);
+  flex: 1 1 24rem;
+  min-width: 0;
+  height: fit-content;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 1rem;
-  text-align: center;
-  border: 1px solid white;
+  justify-content: center;
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  border: 0.0625rem solid white;
+  border-radius: 0.5rem;
 }
 
 .week {
+  width: 100%;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
 .day {
   aspect-ratio: 1;
   border: 1px solid white;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.sidebar {
+  flex: 0 1 clamp(8rem, 19vw, 25rem);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, 0.8vw, 0.75rem);
+  min-height: 0;
+}
+
+.todo-sidebar,
+.calendar-sidebar {
+  background-color: var(--color-overlay);
+  flex: 1;
+  padding: clamp(0.5rem, 1vw, 0.75rem);
+  border: 0.05rem solid white;
+  border-radius: 0.5rem;
+  overflow-y: auto;
 }

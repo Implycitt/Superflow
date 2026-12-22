@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use crate::components::calendar::{calendar_todo::CalendarTodo, main_calendar::Calendar};
+use crate::components::calendar::{calendar_sidebar::CalendarSidebar, main_calendar::Calendar};
 use crate::models::calendar::CalendarMonth;
 
 #[component]
@@ -10,8 +10,8 @@ pub fn CalendarView() -> Element {
     rsx! {
         main {
             div { class: "calendar-layout",
+                CalendarSidebar { calendar }
                 Calendar { calendar }
-                CalendarTodo { calendar }
             }
         }
     }
