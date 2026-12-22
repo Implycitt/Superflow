@@ -2,6 +2,7 @@ mod app;
 
 pub mod components;
 pub mod helpers;
+pub mod models;
 pub mod routes;
 
 use app::App;

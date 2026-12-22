@@ -1,7 +1,7 @@
 use dioxus::prelude::*;
 use dioxus_icons::lucide::{Calendar, House, Settings};
 
-use crate::routes::{calendar_view::CalendarView, home::HomeView, settings::SettingsView};
+use crate::routes::{calendar::CalendarView, home::HomeView, settings::SettingsView};
 
 static COMPONENTS_CSS: Asset = asset!("/assets/styles/components.css");
 
