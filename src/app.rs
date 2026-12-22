@@ -4,12 +4,14 @@ use dioxus::prelude::*;
 
 use crate::routes::router::Route;
 
-static CSS: Asset = asset!("/assets/styles/main.css");
+static MAIN_CSS: Asset = asset!("/assets/styles/main.css");
+static COMPONENTS_CSS: Asset = asset!("/assets/styles/components.css");
 
 #[component]
 pub fn App() -> Element {
     rsx! {
-        document::Stylesheet { href: CSS }
+        document::Stylesheet { href: MAIN_CSS }
+        document::Stylesheet { href: COMPONENTS_CSS }
         Router::<Route> {}
     }
 }

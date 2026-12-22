@@ -3,8 +3,6 @@ use dioxus_icons::lucide::{Calendar, House, Settings};
 
 use crate::routes::{calendar::CalendarView, home::HomeView, settings::SettingsView};
 
-static COMPONENTS_CSS: Asset = asset!("/assets/styles/components.css");
-
 #[derive(Clone, Debug, PartialEq, Routable)]
 pub enum Route {
     #[layout(Toolbar)]
@@ -21,7 +19,6 @@ pub enum Route {
 #[component]
 pub fn Toolbar() -> Element {
     rsx! {
-        document::Stylesheet { href: COMPONENTS_CSS }
         div { class: "toolbar",
             Link {
                 to: Route::HomeView {},

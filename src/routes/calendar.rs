@@ -1,6 +1,6 @@
 use dioxus::prelude::*;
 
-use crate::components::calendar::{main_calendar::Calendar, calendar_todo::CalendarTodo};
+use crate::components::calendar::{calendar_todo::CalendarTodo, main_calendar::Calendar};
 use crate::models::calendar::CalendarMonth;
 
 #[component]
