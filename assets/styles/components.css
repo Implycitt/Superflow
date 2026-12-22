@@ -6,16 +6,31 @@
 
 .toolbar {
   position: fixed;
+  top: 0;
   bottom: 0;
-  margin: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 20px;
-  box-sizing: border-box;
+  left: 0;
+  width: 64px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  border: 1px solid white;
-  border-radius: 10px;
-  text-align: center;
+  gap: 12px;
+  border-right: 1px solid white;
+  padding: 1rem 0;
+  z-index: 100;
+}
+
+.toolbar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-rose);
+  text-decoration: none;
+  width: 42px;
+  height: 42px;
+}
+
+.toolbar a:last-child {
+  margin-top: auto;
 }
 
 .calendar {

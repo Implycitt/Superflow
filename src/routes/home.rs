@@ -3,7 +3,7 @@ use dioxus::prelude::*;
 use crate::components::time;
 
 #[component]
-pub fn Home() -> Element {
+pub fn HomeView() -> Element {
     rsx! {
       main { time::Time {} }
     }
