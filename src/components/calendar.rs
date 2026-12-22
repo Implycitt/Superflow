@@ -1,7 +1,6 @@
 use chrono::{self, Datelike, Local, NaiveDate};
 
 use dioxus::prelude::*;
-use wasm_bindgen::prelude::*;
 
 static COMPONENTS_CSS: Asset = asset!("/assets/styles/components.css");
 
