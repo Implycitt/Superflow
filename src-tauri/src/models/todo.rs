@@ -9,7 +9,7 @@ pub enum TodoStatus {
 
 #[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct Todo {
-    id: u16,
-    description: String,
-    status: TodoStatus,
+    pub id: u16,
+    pub description: String,
+    pub status: TodoStatus,
 }

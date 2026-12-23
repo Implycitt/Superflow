@@ -1,21 +1,23 @@
+use tauri::{Manager as _};
+
+use crate::commands::database::AppState;
+
 mod commands;
 mod models;
 mod services;
-
-use chrono::prelude::*;
-
-use crate::commands::database::add_todo;
-
-#[tauri::command]
-fn get_time() -> String {
-    Local::now().format("%H:%M:%S").to_string()
-}
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![get_time, add_todo,])
+        .invoke_handler(commands::handler())
+        .setup(|app| {
+            tauri::async_runtime::block_on(async move {
+                let db = commands::database::setup_db(&app).await;
+                app.manage(AppState { db });
+            });
+            Ok(())
+        })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
