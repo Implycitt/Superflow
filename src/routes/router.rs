@@ -1,7 +1,9 @@
 use dioxus::prelude::*;
-use dioxus_icons::lucide::{Calendar, House, Settings};
+use dioxus_icons::lucide::{Calendar, House, ListTodo, Settings};
 
-use crate::routes::{calendar::CalendarView, home::HomeView, settings::SettingsView};
+use crate::routes::{
+    calendar::CalendarView, home::HomeView, settings::SettingsView, todo::TodoView,
+};
 
 #[derive(Clone, Debug, PartialEq, Routable)]
 pub enum Route {
@@ -9,11 +11,14 @@ pub enum Route {
     #[route("/")]
     HomeView {},
 
-    #[route("/settings")]
-    SettingsView {},
-
     #[route("/calendar")]
     CalendarView {},
+
+    #[route("/todo")]
+    TodoView {},
+
+    #[route("/settings")]
+    SettingsView {},
 }
 
 #[component]
@@ -29,8 +34,14 @@ pub fn Toolbar() -> Element {
             Link {
                 to: Route::CalendarView {},
                 active_class: "active",
-                aria_label: "Home",
+                aria_label: "Calendar",
                 Calendar { size: 22 }
+            }
+            Link {
+                to: Route::TodoView {},
+                active_class: "active",
+                aria_label: "Todo",
+                ListTodo { size: 22 }
             }
             Link {
                 to: Route::SettingsView {},
