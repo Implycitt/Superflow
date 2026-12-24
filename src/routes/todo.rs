@@ -1,7 +1,8 @@
 use dioxus::prelude::*;
-use dioxus_icons::lucide::Plus;
+use dioxus_icons::lucide::CircleCheckBig;
 
 use crate::components::todo::add_modal::AddTodoModal;
+use crate::components::todo::todo_item::TodoItem;
 use crate::helpers::todo::get_todos;
 use crate::models::todo::Todo;
 
@@ -24,14 +25,12 @@ pub fn TodoView() -> Element {
                 p { class: "error", "{err}" }
             }
 
-            ul {
-                for todo in todos.read().iter() {
-                    li { key: "{todo.id}", "{todo.description}" }
-                }
+            for (index , _) in todos.read().iter().enumerate() {
+                TodoItem { todos, index }
             }
 
             button { class: "add-todo", onclick: move |_| show_modal.set(true),
-                Plus { size: 18 }
+                CircleCheckBig { size: 18 }
             }
 
             AddTodoModal { is_open: show_modal, todos, error_msg }
