@@ -35,7 +35,7 @@ pub fn TodoView() -> Element {
                 "Add todo"
             }
 
-            AddTodoModal { is_open: show_modal }
+            AddTodoModal { is_open: show_modal, todos, error_msg }
         }
     }
 }

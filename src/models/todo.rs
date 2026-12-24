@@ -1,4 +1,4 @@
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize, Debug, Clone, Default, PartialEq)]
 pub struct Todo {
@@ -12,4 +12,9 @@ pub enum TodoStatus {
     Complete,
     #[default]
     Incomplete,
+}
+
+#[derive(Serialize)]
+pub struct AddTodoArgs {
+    pub description: String,
 }

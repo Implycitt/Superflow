@@ -2,12 +2,15 @@ use dioxus::prelude::*;
 use wasm_bindgen::prelude::*;
 
 use crate::helpers::wasm::invoke;
-use crate::models::todo::Todo;
+use crate::models::todo::{AddTodoArgs, Todo};
 
 pub async fn add_todo(description: String) -> Result<(), String> {
-    let _ = invoke("add_todo", description.into())
-    .await
-    .map_err(|e| format!("failed to add to database{:?}", e));
+    let args = serde_wasm_bindgen::to_value(&AddTodoArgs { description })
+        .map_err(|e| format!("failed to serialize: {:?}", e))?;
+
+    invoke("add_todo", args)
+        .await
+        .map_err(|e| format!("failed to add to database{:?}", e))?;
 
     Ok(())
 }
