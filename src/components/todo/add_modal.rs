@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use dioxus_icons::lucide::{Save, X};
 
 use crate::{
     helpers::todo::{add_todo, get_todos},
@@ -33,7 +34,7 @@ pub fn AddTodoModal(
                     button {
                         class: "modal-cancel",
                         onclick: move |_| is_open.set(false),
-                        "cancel"
+                        X { size: 18 }
                     }
                     button {
                         class: "modal-save",
@@ -53,7 +54,7 @@ pub fn AddTodoModal(
                                 }
                             }
                         },
-                        "save"
+                        Save { size: 18 }
                     }
                 }
             }

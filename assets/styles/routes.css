@@ -9,3 +9,15 @@
   align-items: stretch;
   gap: clamp(0.5rem, 1vw, 1rem);
 }
+
+.add-todo {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  border: 0.05rem solid white;
+  border-radius: 5px;
+  background-color: var(--color-overlay);
+  color: var(--color-rose);
+  padding: 1rem;
+  margin: 2rem;
+}

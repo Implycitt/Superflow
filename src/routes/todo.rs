@@ -32,7 +32,6 @@ pub fn TodoView() -> Element {
 
             button { class: "add-todo", onclick: move |_| show_modal.set(true),
                 Plus { size: 18 }
-                "Add todo"
             }
 
             AddTodoModal { is_open: show_modal, todos, error_msg }
