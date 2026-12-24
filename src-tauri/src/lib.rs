@@ -1,4 +1,4 @@
-use tauri::{Manager as _};
+use tauri::Manager as _;
 
 use crate::commands::database::AppState;
 

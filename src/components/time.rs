@@ -5,9 +5,12 @@ use crate::helpers::timing::sleep_ms;
 use crate::helpers::wasm::invoke;
 
 async fn fetch_time() -> String {
-    let time = invoke("get_time", JsValue::NULL).await;
-    time.as_string()
-        .unwrap_or_else(|| "Failed to parse".to_string())
+    match invoke("get_time", JsValue::NULL).await {
+        Ok(val) => val
+            .as_string()
+            .unwrap_or_else(|| "Failed to parse".to_string()),
+        Err(_) => "Failed to fetch time".to_string(),
+    }
 }
 
 #[component]
